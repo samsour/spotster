@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Don't commit your music library
+src/songs/*
+!src/songs/README.md

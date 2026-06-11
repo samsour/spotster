@@ -1,0 +1,247 @@
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --accent: #1db954;
+  --accent-dim: #14833b;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --wrong: #f85149;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1a2230, var(--bg));
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.4rem;
+}
+
+.tagline {
+  color: var(--muted);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.score {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 1.5rem;
+}
+
+.stage-pips {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.pip {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.8rem;
+  border: 1px solid #21262d;
+}
+
+.pip.used {
+  background: #21262d;
+  color: var(--text);
+}
+
+.pip.current {
+  background: var(--accent);
+  color: #04130a;
+  font-weight: 700;
+}
+
+.player {
+  margin-bottom: 1.5rem;
+}
+
+.bar {
+  position: relative;
+  height: 12px;
+  background: var(--panel);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.bar-unlock {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background: #21262d;
+  border-radius: 999px;
+}
+
+.bar-fill {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  z-index: 1;
+  transition: width 0.1s linear;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 0.05s ease, background 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.play-btn {
+  background: var(--accent);
+  color: #04130a;
+  padding: 0.7rem 1.6rem;
+}
+
+.play-btn:disabled {
+  background: var(--accent-dim);
+  color: #04130a;
+  opacity: 0.8;
+  cursor: default;
+}
+
+.guess-area {
+  margin-top: 1rem;
+}
+
+.autocomplete {
+  position: relative;
+}
+
+.autocomplete input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #30363d;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.autocomplete input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.suggestions {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.suggestions li {
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+
+.suggestions li:hover {
+  background: var(--accent);
+  color: #04130a;
+}
+
+.actions {
+  margin-top: 1rem;
+}
+
+.skip-btn {
+  background: var(--panel);
+  color: var(--text);
+  padding: 0.6rem 1.4rem;
+  border: 1px solid #30363d;
+}
+
+.result {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.result.won h2 {
+  color: var(--accent);
+}
+
+.result.lost h2 {
+  color: var(--wrong);
+}
+
+.result h2 {
+  margin: 0 0 0.5rem;
+}
+
+.answer {
+  color: var(--muted);
+}
+
+.next-btn {
+  margin-top: 0.5rem;
+  background: var(--accent);
+  color: #04130a;
+  padding: 0.7rem 1.6rem;
+}
+
+.guess-log {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  text-align: left;
+}
+
+.guess-log li {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 0.4rem;
+  background: var(--panel);
+}
+
+.guess-log li.wrong {
+  color: var(--wrong);
+}
+
+.guess-log li.skipped {
+  color: var(--muted);
+}
+
+.empty code {
+  background: var(--panel);
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+}
+
+.empty p {
+  color: var(--muted);
+  line-height: 1.7;
+}
